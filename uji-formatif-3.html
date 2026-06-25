@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uji Formatif Bab 3 | Faktor yang Mempengaruhi Kerja Enzim dan Kinetika Enzim</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container { max-width: 900px; margin: 0 auto; }
+        .back-link {
+            display: inline-block; color: white; text-decoration: none;
+            margin-bottom: 20px; padding: 10px 20px;
+            background: rgba(255,255,255,0.2); border-radius: 5px;
+            transition: all 0.3s;
+        }
+        .back-link:hover { background: rgba(255,255,255,0.3); }
+        .header {
+            background: white; padding: 30px; border-radius: 10px;
+            margin-bottom: 25px; box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        .badge {
+            display: inline-block; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white; padding: 8px 20px; border-radius: 20px;
+            font-size: 0.9em; margin-bottom: 15px;
+        }
+        h1 { color: #667eea; font-size: 1.8em; margin-bottom: 10px; }
+        .subtitle { color: #666; font-size: 1.1em; margin-bottom: 20px; }
+        .info-box {
+            background: #f8f9fa; padding: 20px; border-radius: 8px;
+            border-left: 5px solid #667eea; margin: 20px 0;
+        }
+        .score-display {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px; margin: 20px 0;
+        }
+        .score-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white; padding: 20px; border-radius: 8px; text-align: center;
+        }
+        .score-card h3 { font-size: 2em; margin-bottom: 5px; }
+        .score-card p { margin: 0; opacity: 0.9; }
+        .form-section {
+            background: white; padding: 30px; border-radius: 10px;
+            margin-bottom: 25px; box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        h2 {
+            color: #667eea; font-size: 1.5em; margin-bottom: 20px;
+            padding-bottom: 10px; border-bottom: 3px solid #667eea;
+        }
+        .form-group { margin-bottom: 20px; }
+        label { display: block; margin-bottom: 8px; font-weight: 600; color: #555; }
+        input[type="text"], input[type="number"], input[type="date"], select, textarea {
+            width: 100%; padding: 12px; border: 2px solid #ddd;
+            border-radius: 5px; font-size: 1em; transition: border-color 0.3s;
+        }
+        input:focus, select:focus, textarea:focus { outline: none; border-color: #667eea; }
+        .required::after { content: " *"; color: #e74c3c; }
+        .question-block {
+            background: #f8f9fa; padding: 20px; border-radius: 8px;
+            margin-bottom: 20px; border-left: 4px solid #667eea;
+        }
+        .question-number {
+            display: inline-block; background: #667eea; color: white;
+            width: 30px; height: 30px; border-radius: 50%;
+            text-align: center; line-height: 30px; margin-right: 10px; font-weight: bold;
+        }
+        .question-text { font-weight: 600; margin-bottom: 15px; color: #333; }
+        .options label {
+            display: block; padding: 12px; margin: 8px 0; background: white;
+            border-radius: 5px; cursor: pointer; transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+        .options label:hover { background: #e9ecef; border-color: #667eea; }
+        .options input[type="radio"] { margin-right: 10px; }
+        textarea { min-height: 120px; resize: vertical; }
+        .btn-group { display: flex; gap: 15px; flex-wrap: wrap; margin-top: 30px; }
+        .btn {
+            padding: 15px 30px; border: none; border-radius: 5px;
+            font-size: 1em; font-weight: 600; cursor: pointer;
+            transition: all 0.3s; text-decoration: none; display: inline-block;
+            text-align: center;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+        .btn-secondary { background: #95a5a6; color: white; }
+        .btn-secondary:hover { background: #7f8c8d; }
+        .btn-success { background: #27ae60; color: white; }
+        .btn-success:hover { background: #229954; }
+        .warning-box {
+            background: #fff3cd; border-left: 5px solid #ffc107;
+            padding: 15px; border-radius: 5px; margin: 20px 0;
+        }
+        .warning-box strong { color: #856404; }
+        footer {
+            background: white; padding: 25px; text-align: center;
+            border-radius: 10px; margin-top: 30px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        footer p { margin: 5px 0; color: #666; }
+        .email { color: #667eea; text-decoration: none; }
+        .results-section {
+            display: none; background: white; padding: 30px;
+            border-radius: 10px; margin-bottom: 25px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        .results-section.show { display: block; }
+        .answer-review {
+            background: #f8f9fa; padding: 15px; border-radius: 5px; margin: 10px 0;
+        }
+        .correct { color: #27ae60; font-weight: bold; }
+        .incorrect { color: #e74c3c; font-weight: bold; }
+        @media (max-width: 768px) {
+            .btn-group { flex-direction: column; }
+            .btn { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="3.html" class="back-link">← Kembali ke Bab 3</a>
+        
+        <div class="header">
+            <span class="badge">UJI FORMATIF · KINETIKA ENZIM</span>
+            <h1>Uji Formatif · Bab 3</h1>
+            <p class="subtitle">Faktor yang Mempengaruhi Kerja Enzim dan Kinetika Enzim</p>
+            <p>Materi: Pengaruh suhu, pH, konsentrasi substrat dan enzim, inhibitor, aktivator, kinetika Michaelis-Menten, serta aplikasi dalam kehidupan</p>
+            
+            <div class="info-box">
+                <strong>📋 Bagian A: Pilihan Ganda</strong><br>
+                10 soal · skor 10/soal · total 100
+            </div>
+            
+            <div class="info-box">
+                <strong>✍️ Bagian B: Essay</strong><br>
+                5 soal · skor 20/soal · total 100
+            </div>
+            
+            <div class="score-display">
+                <div class="score-card">
+                    <h3 id="totalScore">0</h3>
+                    <p>Skor Akhir</p>
+                </div>
+                <div class="score-card">
+                    <h3 id="pgScore">0/100</h3>
+                    <p>📋 Skor PG</p>
+                </div>
+                <div class="score-card">
+                    <h3 id="essayScore">0/100</h3>
+                    <p>✍️ Skor Essay</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="form-section">
+            <h2>📋 Identitas Siswa</h2>
+            <div class="form-group">
+                <label class="required">Nama Lengkap</label>
+                <input type="text" id="nama" placeholder="Masukkan nama lengkap Anda">
+            </div>
+            <div class="form-group">
+                <label class="required">NIS</label>
+                <input type="text" id="nis" placeholder="Masukkan NIS Anda">
+            </div>
+            <div class="form-group">
+                <label class="required">📅 Tanggal Ujian</label>
+                <input type="date" id="tanggal">
+            </div>
+            <div class="form-group">
+                <label class="required">Kelas</label>
+                <select id="kelas">
+                    <option value="">Pilih Kelas</option>
+                    <option value="XI IPA 1">XI IPA 1</option>
+                    <option value="XI IPA 2">XI IPA 2</option>
+                    <option value="XI IPA 3">XI IPA 3</option>
+                    <option value="XII IPA 1">XII IPA 1</option>
+                    <option value="XII IPA 2">XII IPA 2</option>
+                    <option value="XII IPA 3">XII IPA 3</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label class="required">Mata Pelajaran</label>
+                <input type="text" value="Biologi - Enzim, Metabolisme, dan Hereditas" readonly>
+            </div>
+            <div class="form-group">
+                <label class="required">Semester</label>
+                <select id="semester">
+                    <option value="">Pilih Semester</option>
+                    <option value="Semester 1 (Ganjil)">Semester 1 (Ganjil)</option>
+                    <option value="Semester 2 (Genap)">Semester 2 (Genap)</option>
+                    <option value="Semester 3 (Ganjil)">Semester 3 (Ganjil)</option>
+                    <option value="Semester 4 (Genap)">Semester 4 (Genap)</option>
+                </select>
+            </div>
+            
+            <div class="warning-box">
+                <strong>️ Perhatian:</strong><br>
+                Harap selesaikan semua 10 soal pilihan ganda dan 5 soal essay dengan teliti!<br>
+                Isi <strong>Nama Lengkap</strong> dan <strong>NIS</strong> terlebih dahulu sebelum mengerjakan.
+            </div>
+        </div>
+        
+        <div class="form-section">
+            <h2> A. Pilihan Ganda</h2>
+            <p style="margin-bottom: 20px;">10 soal · skor 10 per soal</p>
+            
+            <div class="question-block">
+                <div class="question-text">
+                    <span class="question-number">1</span>
+                    Enzim Taq polimerase dari bakteri <i>Thermus aquaticus</i> dapat bekerja optimal pada suhu 70-80°C. Sifat ini dimanfaatkan dalam teknologi PCR karena...
+                </div>
+                <div class="options">
+                    <label><input type="radio" name="q1" value="A"> A. Enzim tidak terdenaturasi pada suhu tinggi saat denaturasi DNA</label>
+                    <label><input type="radio" name="q1" value="B"> B. Enzim bekerja lebih cepat pada suhu rendah</label>
+                    <label><input type="radio" name="q1" value="C"> C. Enzim tidak memerlukan primer untuk bekerja</label>
+                    <label><input type="radio" name="q1" value="D"> D. Enzim dapat bekerja tanpa adanya DNA template</label>
+                </div>
+            </div>
+            
+            <div class="question-block">
+                <div class="question-text">
+                    <span class="question-number">2</span>
+                    Enzim pepsin di lambung bekerja optimal pada pH 2, sedangkan tripsin di usus halus optimal pada pH 8. Jika pepsin dipindahkan ke usus halus, yang terjadi adalah...
+                </div>
+                <div class="options">
+                    <label><input type="radio" name="q2" value="A"> A. Pepsin bekerja lebih cepat karena pH lebih tinggi</label>
+                    <label><input type="radio" name="q2" value="B"> B. Pepsin terdenaturasi dan kehilangan aktivitas katalitiknya</label>
+                    <label><input type="radio" name="q2" value="C"> C. Pepsin berubah menjadi tripsin</label>
+                    <label><input type="radio" name="q2" value="D"> D. Pepsin bekerja normal karena enzim tahan terhadap perubahan pH</label>
+                </div>
+            </div>
+            
+            <div class="question-block">
+                <div class="question-text">
+                    <span class="question-number">3</span>
+                    Pada grafik hubungan konsentrasi substrat terhadap laju reaksi enzim, kurva mendatar (plateau) pada titik Vmax menunjukkan bahwa...
+                </div>
+                <div class="options">
+                    <label><input type="radio" name="q3" value="A"> A. Semua molekul enzim telah berikatan dengan substrat (jenuh)</label>
+                    <label><input type="radio" name="q3" value="B"> B. Substrat telah habis terkonsumsi seluruhnya</label>
+                    <label><input type="radio" name="q3" value="C"> C. Enzim mengalami denaturasi total</label>
+                    <label><input type="radio" name="q3" value="D"> D. Produk reaksi menghambat kerja enzim secara permanen</label>
+                </div>
+            </div>
+            
+            <div class="question-block">
+                <div class="question-text">
+                    <span class="question-number">4</span>
+                    Dalam persamaan Michaelis-Menten, nilai Km yang rendah menunjukkan bahwa...
+                </div>
+                <div class="options">
+                    <label><input type="radio" name="q4" value="A"> A. Enzim memiliki afinitas rendah terhadap substrat</label>
+                    <label><input type="radio" name="q4" value="B"> B. Enzim memiliki afinitas tinggi terhadap substrat</label>
+                    <label><input type="radio" name="q4" value="C"> C. Laju reaksi sangat lambat</label>
+                    <label><input type="radio" name="q4" value="D"> D. Enzim tidak dapat mengikat substrat</label>
+                </div>
+            </div>
+            
+            <div class="question-block">
+                <div class="question-text">
+                    <span class="question-number">5</span>
+                    Senyawa malonat memiliki struktur mirip dengan suksinat dan bersaing untuk berikatan pada sisi aktif enzim suksinat dehidrogenase. Jenis inhibisi ini adalah...
+                </div>
+                <div class="options">
+                    <label><input type="radio" name="q5" value="A"> A. Inhibisi non-kompetitif</label>
+                    <label><input type="radio" name="q5" value="B"> B. Inhibisi unkompetitif</label>
+                    <label><input type="radio" name="q5" value="C"> C. Inhibisi kompetitif</label>
+                    <label><input type="radio" name="q5" value="D"> D. Inhibisi alosterik</label>
+                </div>
+            </div>
+            
+            <div class="question-block">
+                <div class="question-text">
+                    <span class="question-number">6</span>
+                    Ion logam berat seperti Pb²⁺ dan Hg²⁺ dapat menghambat kerja enzim dengan cara berikatan pada gugus -SH (sulfhidril) di sisi alosterik. Jenis inhibisi ini adalah...
+                </div>
+                <div class="options">
+                    <label><input type="radio" name="q6" value="A"> A. Inhibisi kompetitif reversibel</label>
+                    <label><input type="radio" name="q6" value="B"> B. Inhibisi non-kompetitif</label>
+                    <label><input type="radio" name="q6" value="C"> C. Aktivasi alosterik</label>
+                    <label><input type="radio" name="q6" value="D"> D. Kompetisi substrat</label>
+                </div>
+            </div>
+            
+            <div class="question-block">
+                <div class="question-text">
+                    <span class="question-number">7</span>
+                    Produk akhir suatu jalur metabolisme (misalnya ATP) menghambat enzim di awal jalur (fosfofruktokinase dalam glikolisis). Mekanisme regulasi ini disebut...
+                </div>
+                <div class="options">
+                    <label><input type="radio" name="q7" value="A"> A. Aktivasi alosterik</label>
+                    <label><input type="radio" name="q7" value="B"> B. Inhibisi umpan balik (feedback inhibition)</label>
+                    <label><input type="radio" name="q7" value="C"> C. Inhibisi kompetitif</label>
+                    <label><input type="radio" name="q7" value="D"> D. Denaturasi enzim</label>
+                </div>
+            </div>
+            
+            <div class="question-block">
+                <div class="question-text">
+                    <span class="question-number">8</span>
+                    Transformasi Lineweaver-Burk dari persamaan Michaelis-Menten menghasilkan plot linear. Intercept pada sumbu Y (1/v) menunjukkan nilai...
+                </div>
+                <div class="options">
+                    <label><input type="radio" name="q8" value="A"> A. -1/Km</label>
+                    <label><input type="radio" name="q8" value="B"> B. 1/Vmax</label>
+                    <label><input type="radio" name="q8" value="C"> C. Km/Vmax</label>
+                    <label><input type="radio" name="q8" value="D"> D. Vmax/Km</label>
+                </div>
+            </div>
+            
+            <div class="question-block">
+                <div class="question-text">
+                    <span class="question-number">9</span>
+                    Obat statin digunakan untuk menurunkan kolesterol dengan cara menghambat enzim HMG-CoA reductase. Mekanisme kerja statin ini merupakan contoh aplikasi...
+                </div>
+                <div class="options">
+                    <label><input type="radio" name="q9" value="A"> A. Aktivator enzim dalam industri pangan</label>
+                    <label><input type="radio" name="q9" value="B"> B. Inhibitor enzim dalam farmasi</label>
+                    <label><input type="radio" name="q9" value="C"> C. Koenzim dalam terapi gen</label>
+                    <label><input type="radio" name="q9" value="D"> D. Kofaktor dalam bioremediasi</label>
+                </div>
+            </div>
+            
+            <div class="question-block">
+                <div class="question-text">
+                    <span class="question-number">10</span>
+                    Dalam perspektif Islam, keteraturan kinetika enzim yang mengikuti persamaan matematis yang konsisten mencerminkan...
+                </div>
+                <div class="options">
+                    <label><input type="radio" name="q10" value="A"> A. Kebetulan evolusioner tanpa perancang</label>
+                    <label><input type="radio" name="q10" value="B"> B. Sunnatullah — hukum Allah yang konsisten di alam semesta</label>
+                    <label><input type="radio" name="q10" value="C"> C. Keterbatasan pengetahuan manusia semata</label>
+                    <label><input type="radio" name="q10" value="D"> D. Proses acak yang tidak memiliki tujuan</label>
+                </div>
+            </div>
+        </div>
+        
+        <div class="form-section">
+            <h2>✍️ B. Essay</h2>
+            <p style="margin-bottom: 20px;">5 soal · skor 20 per soal</p>
+            
+            <div class="question-block">
+                <div class="question-text">
+                    <span class="question-number">1</span>
+                    Jelaskan pengaruh suhu terhadap kerja enzim! Mengapa enzim manusia bekerja optimal pada suhu 37°C, sedangkan enzim Taq polimerase optimal pada 70-80°C? Hubungkan dengan konsep denaturasi dan adaptasi organisme!
+                </div>
+                <textarea id="essay1" placeholder="Tulis jawaban Anda di sini..."></textarea>
+            </div>
+            
+            <div class="question-block">
+                <div class="question-text">
+                    <span class="question-number">2</span>
+                    Analisislah perbedaan antara inhibitor kompetitif dan non-kompetitif! Jelaskan pengaruh masing-masing terhadap Vmax dan Km, serta berikan contoh konkret dari masing-masing jenis inhibitor!
+                </div>
+                <textarea id="essay2" placeholder="Tulis jawaban Anda di sini..."></textarea>
+            </div>
+            
+            <div class="question-block">
+                <div class="question-text">
+                    <span class="question-number">3</span>
+                    Jelaskan makna biologis dari konstanta Michaelis (Km)! Bagaimana nilai Km dapat digunakan untuk membandingkan afinitas berbagai enzim terhadap substratnya? Berikan contoh aplikasi Km dalam dunia farmasi!
+                </div>
+                <textarea id="essay3" placeholder="Tulis jawaban Anda di sini..."></textarea>
+            </div>
+            
+            <div class="question-block">
+                <div class="question-text">
+                    <span class="question-number">4</span>
+                    Bagaimana perspektif Islam memandang keteraturan kinetika enzim yang mengikuti persamaan matematis yang konsisten? Hubungkan dengan konsep sunnatullah, mizan (keseimbangan), dan tanggung jawab manusia sebagai khalifah dalam memanfaatkan pengetahuan ini!
+                </div>
+                <textarea id="essay4" placeholder="Tulis jawaban Anda di sini..."></textarea>
+            </div>
+            
+            <div class="question-block">
+                <div class="question-text">
+                    <span class="question-number">5</span>
+                    Jelaskan minimal 3 aplikasi praktis pemahaman kinetika enzim dalam bidang kedokteran, industri pangan, dan bioteknologi! Mengapa optimasi kondisi kerja enzim (suhu, pH, konsentrasi) sangat penting dalam aplikasi industri?
+                </div>
+                <textarea id="essay5" placeholder="Tulis jawaban Anda di sini..."></textarea>
+            </div>
+        </div>
+        
+        <div class="btn-group">
+            <button type="button" class="btn btn-primary" onclick="submitAnswers()">✉️ KIRIM JAWABAN & LIHAT HASIL</button>
+            <button type="button" class="btn btn-secondary" onclick="downloadPDF()">📥 UNDUH PDF LENGKAP</button>
+            <button type="button" class="btn btn-secondary" onclick="downloadScore()"> UNDUH SKOR (TXT)</button>
+            <button type="button" class="btn btn-success" onclick="resetTest()">🔄 MULAI ULANG</button>
+        </div>
+        
+        <div id="resultsSection" class="results-section">
+            <h2>🏆 Hasil Uji Formatif</h2>
+            <div class="score-display">
+                <div class="score-card">
+                    <h3 id="finalScore">0</h3>
+                    <p>Total Skor</p>
+                </div>
+                <div class="score-card">
+                    <h3 id="resultName">—</h3>
+                    <p>👤 Nama</p>
+                </div>
+                <div class="score-card">
+                    <h3 id="resultNIS">—</h3>
+                    <p>🆔 NIS</p>
+                </div>
+            </div>
+            
+            <div id="answerReview"></div>
+            
+            <div class="btn-group" style="margin-top: 20px;">
+                <a href="3.html" class="btn btn-secondary">📘 Kembali ke Bab 3</a>
+                <a href="4.html" class="btn btn-primary">Lanjut ke Bab 4 →</a>
+            </div>
+        </div>
+        
+        <footer>
+            <p><strong>© 2026 · Neni Novia, S.Pd</strong></p>
+            <p>Jurusan Informatika · MTsN 6 AGAM · Hak Cipta Dilindungi Undang-Undang</p>
+            <p><a href="mailto:neninov1418@gmail.com" class="email">neninov1418@gmail.com</a></p>
+        </footer>
+    </div>
+    
+    <script>
+        document.getElementById('tanggal').valueAsDate = new Date();
+        
+        const answerKey = {
+            q1: 'A', q2: 'B', q3: 'A', q4: 'B', q5: 'C',
+            q6: 'B', q7: 'B', q8: 'B', q9: 'B', q10: 'B'
+        };
+        
+        function submitAnswers() {
+            const nama = document.getElementById('nama').value.trim();
+            const nis = document.getElementById('nis').value.trim();
+            
+            if (!nama || !nis) {
+                alert('⚠️ Harap isi Nama Lengkap dan NIS terlebih dahulu!');
+                return;
+            }
+            
+            let pgScore = 0;
+            let reviewHTML = '<h3>📋 Review Jawaban Pilihan Ganda</h3>';
+            
+            for (let i = 1; i <= 10; i++) {
+                const selected = document.querySelector(`input[name="q${i}"]:checked`);
+                const userAnswer = selected ? selected.value : '-';
+                const correctAnswer = answerKey[`q${i}`];
+                const isCorrect = userAnswer === correctAnswer;
+                
+                if (isCorrect) {
+                    pgScore += 10;
+                }
+                
+                reviewHTML += `
+                    <div class="answer-review">
+                        <strong>Soal ${i}:</strong> 
+                        ${isCorrect ? '<span class="correct">✓ Benar</span>' : '<span class="incorrect">✗ Salah</span>'}
+                        <br>Jawaban Anda: ${userAnswer} | Jawaban Benar: ${correctAnswer}
+                    </div>
+                `;
+            }
+            
+            let essayScore = 0;
+            for (let i = 1; i <= 5; i++) {
+                const essayAnswer = document.getElementById(`essay${i}`).value.trim();
+                if (essayAnswer.length > 50) {
+                    essayScore += 20;
+                } else if (essayAnswer.length > 0) {
+                    essayScore += 10;
+                }
+            }
+            
+            const totalScore = pgScore + essayScore;
+            
+            document.getElementById('pgScore').textContent = `${pgScore}/100`;
+            document.getElementById('essayScore').textContent = `${essayScore}/100`;
+            document.getElementById('totalScore').textContent = totalScore;
+            
+            document.getElementById('finalScore').textContent = totalScore;
+            document.getElementById('resultName').textContent = nama;
+            document.getElementById('resultNIS').textContent = nis;
+            
+            reviewHTML += '<h3 style="margin-top: 30px;">✍️ Jawaban Essay</h3>';
+            for (let i = 1; i <= 5; i++) {
+                const essayAnswer = document.getElementById(`essay${i}`).value.trim();
+                reviewHTML += `
+                    <div class="answer-review">
+                        <strong>Essay ${i}:</strong><br>
+                        ${essayAnswer || '<em>Tidak dijawab</em>'}
+                    </div>
+                `;
+            }
+            
+            document.getElementById('answerReview').innerHTML = reviewHTML;
+            document.getElementById('resultsSection').classList.add('show');
+            document.getElementById('resultsSection').scrollIntoView({ behavior: 'smooth' });
+            
+            const testData = {
+                nama, nis,
+                tanggal: document.getElementById('tanggal').value,
+                kelas: document.getElementById('kelas').value,
+                semester: document.getElementById('semester').value,
+                pgScore, essayScore, totalScore,
+                timestamp: new Date().toISOString()
+            };
+            
+            localStorage.setItem('ujiFormatif3', JSON.stringify(testData));
+            
+            alert(`✅ Jawaban berhasil dikirim!\n\nSkor Pilihan Ganda: ${pgScore}/100\nSkor Essay: ${essayScore}/100\nTotal Skor: ${totalScore}/200`);
+        }
+        
+        function downloadPDF() {
+            alert('📥 Fitur unduh PDF akan segera tersedia.\n\nUntuk saat ini, Anda dapat menggunakan fitur Print to PDF dari browser (Ctrl+P / Cmd+P).');
+        }
+        
+        function downloadScore() {
+            const nama = document.getElementById('nama').value || '-';
+            const nis = document.getElementById('nis').value || '-';
+            const pgScore = document.getElementById('pgScore').textContent;
+            const essayScore = document.getElementById('essayScore').textContent;
+            const totalScore = document.getElementById('totalScore').textContent;
+            
+            const content = `
+HASIL UJI FORMATIF BAB 3
+Faktor yang Mempengaruhi Kerja Enzim dan Kinetika Enzim
+=========================================================
+
+Nama: ${nama}
+NIS: ${nis}
+Tanggal: ${document.getElementById('tanggal').value}
+Kelas: ${document.getElementById('kelas').value}
+Semester: ${document.getElementById('semester').value}
+
+SKOR:
+- Pilihan Ganda: ${pgScore}
+- Essay: ${essayScore}
+- Total: ${totalScore}/200
+
+Tanggal Ujian: ${new Date().toLocaleString('id-ID')}
+            `.trim();
+            
+            const blob = new Blob([content], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `Skor_UjiFormatif3_${nis}_${nama.replace(/\s+/g, '_')}.txt`;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+        
+        function resetTest() {
+            if (confirm('🔄 Apakah Anda yakin ingin memulai ulang ujian? Semua jawaban yang sudah diisi akan dihapus.')) {
+                document.getElementById('nama').value = '';
+                document.getElementById('nis').value = '';
+                document.getElementById('tanggal').valueAsDate = new Date();
+                document.getElementById('kelas').value = '';
+                document.getElementById('semester').value = '';
+                
+                for (let i = 1; i <= 10; i++) {
+                    const radio = document.querySelector(`input[name="q${i}"]:checked`);
+                    if (radio) radio.checked = false;
+                }
+                
+                for (let i = 1; i <= 5; i++) {
+                    document.getElementById(`essay${i}`).value = '';
+                }
+                
+                document.getElementById('pgScore').textContent = '0/100';
+                document.getElementById('essayScore').textContent = '0/100';
+                document.getElementById('totalScore').textContent = '0';
+                
+                document.getElementById('resultsSection').classList.remove('show');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+        
+        setInterval(() => {
+            const formData = {
+                nama: document.getElementById('nama').value,
+                nis: document.getElementById('nis').value,
+                tanggal: document.getElementById('tanggal').value,
+                kelas: document.getElementById('kelas').value,
+                semester: document.getElementById('semester').value,
+                answers: {}
+            };
+            
+            for (let i = 1; i <= 10; i++) {
+                const selected = document.querySelector(`input[name="q${i}"]:checked`);
+                if (selected) {
+                    formData.answers[`q${i}`] = selected.value;
+                }
+            }
+            
+            for (let i = 1; i <= 5; i++) {
+                formData.answers[`essay${i}`] = document.getElementById(`essay${i}`).value;
+            }
+            
+            localStorage.setItem('ujiFormatif3_draft', JSON.stringify(formData));
+        }, 30000);
+        
+        window.addEventListener('load', () => {
+            const draft = localStorage.getItem('ujiFormatif3_draft');
+            if (draft) {
+                const data = JSON.parse(draft);
+                if (confirm(' Ada jawaban yang tersimpan dari sesi sebelumnya. Muat jawaban tersebut?')) {
+                    document.getElementById('nama').value = data.nama || '';
+                    document.getElementById('nis').value = data.nis || '';
+                    document.getElementById('tanggal').value = data.tanggal || '';
+                    document.getElementById('kelas').value = data.kelas || '';
+                    document.getElementById('semester').value = data.semester || '';
+                    
+                    for (let i = 1; i <= 10; i++) {
+                        if (data.answers[`q${i}`]) {
+                            const radio = document.querySelector(`input[name="q${i}"][value="${data.answers[`q${i}`]}"]`);
+                            if (radio) radio.checked = true;
+                        }
+                    }
+                    
+                    for (let i = 1; i <= 5; i++) {
+                        if (data.answers[`essay${i}`]) {
+                            document.getElementById(`essay${i}`).value = data.answers[`essay${i}`];
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

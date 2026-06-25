@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ujian Tengah Semester (UTS) | Enzim, Metabolisme, dan Hereditas</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container { max-width: 950px; margin: 0 auto; }
+        .back-link {
+            display: inline-block; color: white; text-decoration: none;
+            margin-bottom: 20px; padding: 10px 20px;
+            background: rgba(255,255,255,0.2); border-radius: 5px;
+            transition: all 0.3s;
+        }
+        .back-link:hover { background: rgba(255,255,255,0.3); }
+        .header {
+            background: white; padding: 30px; border-radius: 10px;
+            margin-bottom: 25px; box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        .badge {
+            display: inline-block; background: linear-gradient(135deg, #f39c12 0%, #e74c3c 100%);
+            color: white; padding: 8px 20px; border-radius: 20px;
+            font-size: 0.9em; margin-bottom: 15px; font-weight: bold;
+        }
+        h1 { color: #667eea; font-size: 1.8em; margin-bottom: 10px; }
+        .subtitle { color: #666; font-size: 1.1em; margin-bottom: 20px; }
+        .info-box {
+            background: #f8f9fa; padding: 15px 20px; border-radius: 8px;
+            border-left: 5px solid #667eea; margin: 15px 0;
+        }
+        .score-display {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px; margin: 20px 0;
+        }
+        .score-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white; padding: 20px; border-radius: 8px; text-align: center;
+        }
+        .score-card h3 { font-size: 1.8em; margin-bottom: 5px; }
+        .score-card p { margin: 0; opacity: 0.9; font-size: 0.9em; }
+        .form-section {
+            background: white; padding: 30px; border-radius: 10px;
+            margin-bottom: 25px; box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        h2 {
+            color: #667eea; font-size: 1.4em; margin-bottom: 20px;
+            padding-bottom: 10px; border-bottom: 3px solid #667eea;
+        }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 8px; font-weight: 600; color: #555; }
+        input[type="text"], input[type="number"], input[type="date"], select {
+            width: 100%; padding: 12px; border: 2px solid #ddd;
+            border-radius: 5px; font-size: 1em; transition: border-color 0.3s;
+        }
+        input:focus, select:focus { outline: none; border-color: #667eea; }
+        .question-block {
+            background: #f8f9fa; padding: 20px; border-radius: 8px;
+            margin-bottom: 20px; border-left: 4px solid #667eea;
+        }
+        .stimulus {
+            background: #e9ecef; padding: 15px; border-radius: 5px;
+            margin-bottom: 15px; font-style: italic; color: #495057;
+            border-left: 3px solid #764ba2;
+        }
+        .question-number {
+            display: inline-block; background: #667eea; color: white;
+            width: 30px; height: 30px; border-radius: 50%;
+            text-align: center; line-height: 30px; margin-right: 10px; font-weight: bold;
+        }
+        .question-text { font-weight: 600; margin-bottom: 15px; color: #333; }
+        .options label {
+            display: block; padding: 12px; margin: 8px 0; background: white;
+            border-radius: 5px; cursor: pointer; transition: all 0.3s;
+            border: 2px solid transparent; font-weight: normal;
+        }
+        .options label:hover { background: #e9ecef; border-color: #667eea; }
+        .options input[type="radio"], .options input[type="checkbox"] { margin-right: 10px; }
+        .matching-row {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 10px; background: white; margin: 5px 0; border-radius: 5px;
+            border: 1px solid #ddd;
+        }
+        .matching-row select { width: 45%; }
+        .btn-group { display: flex; gap: 15px; flex-wrap: wrap; margin-top: 30px; }
+        .btn {
+            padding: 15px 30px; border: none; border-radius: 5px;
+            font-size: 1em; font-weight: 600; cursor: pointer;
+            transition: all 0.3s; text-decoration: none; display: inline-block;
+        }
+        .btn-primary { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(0,0,0,0.3); }
+        .btn-secondary { background: #95a5a6; color: white; }
+        .btn-secondary:hover { background: #7f8c8d; }
+        .warning-box {
+            background: #fff3cd; border-left: 5px solid #ffc107;
+            padding: 15px; border-radius: 5px; margin: 20px 0;
+        }
+        footer {
+            background: white; padding: 25px; text-align: center;
+            border-radius: 10px; margin-top: 30px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        footer p { margin: 5px 0; color: #666; }
+        .email { color: #667eea; text-decoration: none; }
+        .results-section {
+            display: none; background: white; padding: 30px;
+            border-radius: 10px; margin-bottom: 25px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        .results-section.show { display: block; }
+        .answer-review {
+            background: #f8f9fa; padding: 15px; border-radius: 5px; margin: 10px 0;
+        }
+        .correct { color: #27ae60; font-weight: bold; }
+        .incorrect { color: #e74c3c; font-weight: bold; }
+        @media (max-width: 768px) {
+            .btn-group { flex-direction: column; }
+            .btn { width: 100%; }
+            .matching-row { flex-direction: column; gap: 10px; }
+            .matching-row select { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="1.html" class="back-link">← Kembali ke Bab 1</a>
+        
+        <div class="header">
+            <span class="badge">UJIAN TENGAH SEMESTER (UTS)</span>
+            <h1>Ujian Tengah Semester · Bab 1</h1>
+            <p class="subtitle">Pengantar Enzim: Biokatalisator Kehidupan</p>
+            <p>Materi: Pengertian, hakikat, dimensi, komponen, ruang lingkup, fungsi, dan perspektif Islam tentang enzim.</p>
+            
+            <div class="info-box"><strong>📋 Bagian A: Pilihan Ganda HOTS</strong> · 20 soal · skor 2/soal · total 40</div>
+            <div class="info-box"><strong>️ Bagian B: Pilihan Ganda Kompleks</strong> · 10 soal · skor 2/soal · total 20</div>
+            <div class="info-box"><strong>✅ Bagian C: Benar/Salah</strong> · 5 soal · skor 4/soal · total 20</div>
+            <div class="info-box"><strong>🔗 Bagian D: Menjodohkan</strong> · 5 soal · skor 4/soal · total 20</div>
+            
+            <div class="score-display">
+                <div class="score-card"><h3 id="totalScore">0</h3><p>Skor Akhir (/100)</p></div>
+                <div class="score-card"><h3 id="pgScore">0/40</h3><p>📋 PG HOTS</p></div>
+                <div class="score-card"><h3 id="pgkScore">0/20</h3><p>☑️ PG Kompleks</p></div>
+                <div class="score-card"><h3 id="bsScore">0/20</h3><p>✅❌ B/S</p></div>
+                <div class="score-card"><h3 id="matchScore">0/20</h3><p>🔗 Menjodohkan</p></div>
+            </div>
+        </div>
+        
+        <div class="form-section">
+            <h2> Identitas Siswa</h2>
+            <div class="form-group">
+                <label>Nama Lengkap *</label>
+                <input type="text" id="nama" placeholder="Masukkan nama lengkap Anda">
+            </div>
+            <div class="form-group">
+                <label>NIS *</label>
+                <input type="text" id="nis" placeholder="Masukkan NIS Anda">
+            </div>
+            <div class="form-group">
+                <label>📅 Tanggal Ujian</label>
+                <input type="date" id="tanggal">
+            </div>
+            <div class="form-group">
+                <label>Kelas *</label>
+                <select id="kelas">
+                    <option value="">Pilih Kelas</option>
+                    <option value="XI IPA 1">XI IPA 1</option>
+                    <option value="XI IPA 2">XI IPA 2</option>
+                    <option value="XI IPA 3">XI IPA 3</option>
+                    <option value="XII IPA 1">XII IPA 1</option>
+                    <option value="XII IPA 2">XII IPA 2</option>
+                </select>
+            </div>
+            <div class="warning-box">
+                <strong>⚠️ Perhatian:</strong> Harap selesaikan semua soal dengan teliti! Isi <strong>Nama Lengkap</strong> dan <strong>NIS</strong> terlebih dahulu.
+            </div>
+        </div>
+
+        <!-- BAGIAN A: PILIHAN GANDA HOTS -->
+        <div class="form-section">
+            <h2>📋 A. Pilihan Ganda HOTS (Stimulus)</h2>
+            <p style="margin-bottom: 20px;">20 soal · skor 2 per soal · Pilih satu jawaban yang paling tepat!</p>
+
+            <div class="question-block">
+                <div class="stimulus">Seorang bayi didiagnosis menderita Fenilketonuria (PKU). Tes darah menunjukkan kadar fenilalanin yang sangat tinggi, namun kadar tirosin rendah. Dokter menjelaskan bahwa kondisi ini disebabkan oleh mutasi genetik yang memengaruhi kerja enzim tertentu.</div>
+                <div class="question-text"><span class="question-number">1</span>Berdasarkan kasus di atas, enzim yang mengalami defisiensi pada pasien PKU adalah...</div>
+                <div class="options">
+                    <label><input type="radio" name="pg1" value="A"> A. Laktase</label>
+                    <label><input type="radio" name="pg1" value="B"> B. Fenilalanin hidroksilase</label>
+                    <label><input type="radio" name="pg1" value="C"> C. Amilase pankreas</label>
+                    <label><input type="radio" name="pg1" value="D"> D. Lipase usus</label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="stimulus">Perhatikan data percobaan berikut: Potongan hati ayam diteteskan H₂O₂. Pada suhu 37°C, gelembung gas muncul sangat banyak dan cepat. Pada suhu 80°C, tidak ada gelembung yang muncul sama sekali.</div>
+                <div class="question-text"><span class="question-number">2</span>Kesimpulan paling tepat mengenai fenomena di atas adalah...</div>
+                <div class="options">
+                    <label><input type="radio" name="pg2" value="A"> A. Enzim katalase bekerja optimal pada suhu tinggi</label>
+                    <label><input type="radio" name="pg2" value="B"> B. Suhu 80°C menyebabkan denaturasi enzim katalase</label>
+                    <label><input type="radio" name="pg2" value="C"> C. H₂O₂ menguap pada suhu 80°C</label>
+                    <label><input type="radio" name="pg2" value="D"> D. Hati ayam tidak mengandung katalase pada suhu tinggi</label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="stimulus">Teori "Lock and Key" menyatakan sisi aktif enzim kaku seperti gembok, sedangkan teori "Induced Fit" menyatakan sisi aktif enzim fleksibel dan dapat menyesuaikan bentuk dengan substrat.</div>
+                <div class="question-text"><span class="question-number">3</span>Kelebihan teori Induced Fit dibandingkan Lock and Key adalah...</div>
+                <div class="options">
+                    <label><input type="radio" name="pg3" value="A"> A. Mampu menjelaskan spesifisitas enzim secara mutlak</label>
+                    <label><input type="radio" name="pg3" value="B"> B. Mampu menjelaskan mekanisme inhibisi alosterik dan fleksibilitas konformasi</label>
+                    <label><input type="radio" name="pg3" value="C"> C. Menunjukkan bahwa enzim tidak memerlukan kofaktor</label>
+                    <label><input type="radio" name="pg3" value="D"> D. Membuktikan bahwa semua enzim tersusun dari RNA</label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="stimulus">Dalam Al-Qur'an, Allah SWT berfirman: "(Pekerjaan) Allah yang membuat dengan sempurna segala sesuatu" (QS. An-Naml: 88). Konsep <i>itqan</i> (kesempurnaan) ini sangat relevan dengan kerja enzim di dalam sel.</div>
+                <div class="question-text"><span class="question-number">4</span>Hubungan paling tepat antara ayat tersebut dengan konsep enzim adalah...</div>
+                <div class="options">
+                    <label><input type="radio" name="pg4" value="A"> A. Enzim bekerja secara acak tanpa aturan tertentu</label>
+                    <label><input type="radio" name="pg4" value="B"> B. Spesifisitas dan presisi kerja enzim mencerminkan kesempurnaan desain Ilahi</label>
+                    <label><input type="radio" name="pg4" value="C"> C. Enzim dapat bekerja tanpa memerlukan komponen penyusun</label>
+                    <label><input type="radio" name="pg4" value="D"> D. Kerja enzim tidak dipengaruhi oleh kondisi lingkungan</label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="stimulus">Seorang peneliti menambahkan senyawa X ke dalam reaksi enzimatik. Ternyata, laju reaksi menurun. Namun, ketika konsentrasi substrat ditingkatkan secara signifikan, laju reaksi kembali normal seperti semula.</div>
+                <div class="question-text"><span class="question-number">5</span>Jenis inhibisi yang paling mungkin terjadi pada kasus di atas adalah...</div>
+                <div class="options">
+                    <label><input type="radio" name="pg5" value="A"> A. Inhibisi kompetitif</label>
+                    <label><input type="radio" name="pg5" value="B"> B. Inhibisi non-kompetitif</label>
+                    <label><input type="radio" name="pg5" value="C"> C. Inhibisi unkompetitif</label>
+                    <label><input type="radio" name="pg5" value="D"> D. Inhibisi alosterik</label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="stimulus">Enzim pepsin di lambung bekerja optimal pada pH 2, sedangkan enzim tripsin di usus halus bekerja optimal pada pH 8. Jika pepsin dipindahkan ke lingkungan usus halus, aktivitasnya akan terhenti.</div>
+                <div class="question-text"><span class="question-number">6</span>Penyebab utama terhentinya aktivitas pepsin di usus halus adalah...</div>
+                <div class="options">
+                    <label><input type="radio" name="pg6" value="A"> A. Pepsin terdenaturasi karena perubahan pH yang ekstrem</label>
+                    <label><input type="radio" name="pg6" value="B"> B. Pepsin diubah menjadi tripsin oleh pH basa</label>
+                    <label><input type="radio" name="pg6" value="C"> C. Substrat pepsin habis di usus halus</label>
+                    <label><input type="radio" name="pg6" value="D"> D. Pepsin memerlukan kofaktor yang hanya ada di lambung</label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="stimulus">Holoenzim tersusun dari apoenzim dan gugus prostetik. Apoenzim bersifat termolabil (mudah rusak oleh panas), sedangkan gugus prostetik bersifat termostabil (tahan panas).</div>
+                <div class="question-text"><span class="question-number">7</span>Jika suatu enzim dipanaskan hingga 100°C, komponen yang pertama kali mengalami kerusakan dan menyebabkan enzim kehilangan fungsinya adalah...</div>
+                <div class="options">
+                    <label><input type="radio" name="pg7" value="A"> A. Gugus prostetik</label>
+                    <label><input type="radio" name="pg7" value="B"> B. Kofaktor anorganik</label>
+                    <label><input type="radio" name="pg7" value="C"> C. Apoenzim</label>
+                    <label><input type="radio" name="pg7" value="D"> D. Substrat</label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="stimulus">NAD⁺ dan FAD berperan dalam proses respirasi seluler. Keduanya tidak terikat permanen pada enzim, melainkan bergerak membawa elektron dari satu enzim ke enzim lainnya.</div>
+                <div class="question-text"><span class="question-number">8</span>Berdasarkan deskripsi tersebut, NAD⁺ dan FAD diklasifikasikan sebagai...</div>
+                <div class="options">
+                    <label><input type="radio" name="pg8" value="A"> A. Apoenzim</label>
+                    <label><input type="radio" name="pg8" value="B"> B. Koenzim</label>
+                    <label><input type="radio" name="pg8" value="C"> C. Gugus prostetik</label>
+                    <label><input type="radio" name="pg8" value="D"> D. Inhibitor</label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="stimulus">Grafik hubungan antara konsentrasi substrat dan laju reaksi enzim menunjukkan kurva yang naik cepat di awal, kemudian melambat, dan akhirnya mendatar (plateau) pada titik Vmax.</div>
+                <div class="question-text"><span class="question-number">9</span>Alasan ilmiah mengapa kurva mendatar pada titik Vmax adalah...</div>
+                <div class="options">
+                    <label><input type="radio" name="pg9" value="A"> A. Semua molekul enzim telah berikatan dengan substrat (jenuh)</label>
+                    <label><input type="radio" name="pg9" value="B"> B. Substrat telah habis terkonsumsi seluruhnya</label>
+                    <label><input type="radio" name="pg9" value="C"> C. Enzim mengalami denaturasi total</label>
+                    <label><input type="radio" name="pg9" value="D"> D. Produk reaksi menghambat kerja enzim</label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="stimulus">Sianida (CN⁻) adalah racun mematikan yang bekerja dengan cara berikatan kuat pada ion besi (Fe³⁺) di enzim sitokrom c oksidase, sehingga menghentikan rantai transpor elektron.</div>
+                <div class="question-text"><span class="question-number">10</span>Mekanisme kerja racun sianida terhadap enzim tersebut termasuk...</div>
+                <div class="options">
+                    <label><input type="radio" name="pg10" value="A"> A. Inhibisi kompetitif reversibel</label>
+                    <label><input type="radio" name="pg10" value="B"> B. Inhibisi non-kompetitif irreversibel</label>
+                    <label><input type="radio" name="pg10" value="C"> C. Aktivasi alosterik</label>
+                    <label><input type="radio" name="pg10" value="D"> D. Kompetisi substrat</label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="stimulus">Enzim amilase dalam air liur memecah amilum menjadi maltosa. Jika seseorang mengunyah nasi tawar dalam waktu lama, ia akan merasakan rasa manis.</div>
+                <div class="question-text"><span class="question-number">11</span>Peristiwa di atas membuktikan bahwa enzim memiliki sifat...</div>
+                <div class="options">
+                    <label><input type="radio" name="pg11" value="A"> A. Bekerja satu arah (ireversibel)</label>
+                    <label><input type="radio" name="pg11" value="B"> B. Membutuhkan energi ATP</label>
+                    <label><input type="radio" name="pg11" value="C"> C. Bekerja spesifik pada substrat tertentu</label>
+                    <label><input type="radio" name="pg11" value="D"> D. Merusak substrat secara permanen</label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="stimulus">Dalam industri detergen, ditambahkan enzim protease dan lipase. Detergen ini sangat efektif menghilangkan noda protein (darah, telur) dan lemak (minyak) pada suhu air dingin.</div>
+                <div class="question-text"><span class="question-number">12</span>Penambahan enzim pada detergen bertujuan untuk...</div>
+                <div class="options">
+                    <label><input type="radio" name="pg12" value="A"> A. Meningkatkan suhu air secara otomatis</label>
+                    <label><input type="radio" name="pg12" value="B"> B. Menurunkan energi aktivasi pemecahan noda pada suhu rendah</label>
+                    <label><input type="radio" name="pg12" value="C"> C. Mengubah struktur kimia kain</label>
+                    <label><input type="radio" name="pg12" value="D"> D. Menetralkan pH air cucian</label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="stimulus">Enzim alosterik memiliki sisi aktif dan sisi alosterik. Pengikatan molekul efektor pada sisi alosterik dapat mengubah bentuk sisi aktif, sehingga memengaruhi afinitas enzim terhadap substrat.</div>
+                <div class="question-text"><span class="question-number">13</span>Fungsi utama regulasi alosterik dalam metabolisme sel adalah...</div>
+                <div class="options">
+                    <label><input type="radio" name="pg13" value="A"> A. Mempercepat semua reaksi secara bersamaan</label>
+                    <label><input type="radio" name="pg13" value="B"> B. Menjaga homeostasis melalui mekanisme umpan balik (feedback)</label>
+                    <label><input type="radio" name="pg13" value="C"> C. Menghancurkan enzim yang tidak diperlukan</label>
+                    <label><input type="radio" name="pg13" value="D"> D. Mengubah substrat menjadi produk yang beracun</label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="stimulus">Seorang ilmuwan meneliti enzim yang tersusun entirely dari RNA dan memiliki kemampuan mengkatalisis pemotongan RNA lain. Enzim ini ditemukan pada proses splicing RNA.</div>
+                <div class="question-text"><span class="question-number">14</span>Enzim yang dimaksud dalam kasus di atas disebut...</div>
+                <div class="options">
+                    <label><input type="radio" name="pg14" value="A"> A. Ribozim</label>
+                    <label><input type="radio" name="pg14" value="B"> B. Holoenzim</label>
+                    <label><input type="radio" name="pg14" value="C"> C. Apoenzim</label>
+                    <label><input type="radio" name="pg14" value="D"> D. Koenzim</label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="stimulus">Perhatikan diagram energi: Reaksi A → B memerlukan energi aktivasi 50 kJ/mol. Ketika ditambahkan enzim, energi aktivasi turun menjadi 20 kJ/mol. Energi produk dan reaktan tetap sama.</div>
+                <div class="question-text"><span class="question-number">15</span>Berdasarkan diagram tersebut, peran enzim yang paling tepat adalah...</div>
+                <div class="options">
+                    <label><input type="radio" name="pg15" value="A"> A. Menambah energi total reaksi</label>
+                    <label><input type="radio" name="pg15" value="B"> B. Menurunkan energi aktivasi tanpa mengubah kesetimbangan reaksi</label>
+                    <label><input type="radio" name="pg15" value="C"> C. Mengubah energi produk menjadi lebih rendah</label>
+                    <label><input type="radio" name="pg15" value="D"> D. Meningkatkan energi reaktan</label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="stimulus">Enzim katalase menguraikan H₂O₂ (hidrogen peroksida) yang bersifat toksik menjadi H₂O dan O₂. H₂O₂ adalah produk sampingan metabolisme oksigen yang berbahaya bagi sel.</div>
+                <div class="question-text"><span class="question-number">16</span>Fungsi enzim katalase dalam perspektif biologis adalah...</div>
+                <div class="options">
+                    <label><input type="radio" name="pg16" value="A"> A. Fungsi katalitik murni</label>
+                    <label><input type="radio" name="pg16" value="B"> B. Fungsi protektif (melindungi sel dari radikal bebas)</label>
+                    <label><input type="radio" name="pg16" value="C"> C. Fungsi regulatoris</label>
+                    <label><input type="radio" name="pg16" value="D"> D. Fungsi struktural</label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="stimulus">Mutasi genetik dapat menyebabkan perubahan satu asam amino pada rantai polipeptida apoenzim. Perubahan ini terjadi tepat di wilayah sisi aktif enzim.</div>
+                <div class="question-text"><span class="question-number">17</span>Dampak paling fatal dari mutasi tersebut terhadap kerja enzim adalah...</div>
+                <div class="options">
+                    <label><input type="radio" name="pg17" value="A"> A. Enzim bekerja lebih cepat dari normal</label>
+                    <label><input type="radio" name="pg17" value="B"> B. Enzim kehilangan spesifisitas dan tidak dapat mengikat substrat</label>
+                    <label><input type="radio" name="pg17" value="C"> C. Enzim berubah menjadi koenzim</label>
+                    <label><input type="radio" name="pg17" value="D"> D. Enzim menjadi tahan terhadap panas</label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="stimulus">Dalam pembuatan keju, ditambahkan enzim renin (kimosin) yang berasal dari lambung sapi muda. Enzim ini mengendapkan kasein dari susu.</div>
+                <div class="question-text"><span class="question-number">18</span>Pemanfaatan enzim renin dalam industri pangan menunjukkan dimensi enzim...</div>
+                <div class="options">
+                    <label><input type="radio" name="pg18" value="A"> A. Dimensi kinetik</label>
+                    <label><input type="radio" name="pg18" value="B"> B. Dimensi regulatoris</label>
+                    <label><input type="radio" name="pg18" value="C"> C. Dimensi aplikatif/industri</label>
+                    <label><input type="radio" name="pg18" value="D"> D. Dimensi struktural</label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="stimulus">Enzim hexokinase mengkatalisis fosforilasi glukosa. Jika konsentrasi glukosa dalam sel sangat tinggi, hexokinase dapat dihambat oleh produknya sendiri, yaitu glukosa-6-fosfat.</div>
+                <div class="question-text"><span class="question-number">19</span>Mekanisme penghambatan ini dikenal sebagai...</div>
+                <div class="options">
+                    <label><input type="radio" name="pg19" value="A"> A. Inhibisi kompetitif</label>
+                    <label><input type="radio" name="pg19" value="B"> B. Inhibisi umpan balik (feedback inhibition)</label>
+                    <label><input type="radio" name="pg19" value="C"> C. Aktivasi alosterik</label>
+                    <label><input type="radio" name="pg19" value="D"> D. Denaturasi enzim</label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="stimulus">Islam mengajarkan konsep <i>tadabbur</i> (merenungkan ciptaan Allah). Mempelajari enzim yang bekerja dengan presisi tinggi di dalam tubuh manusia merupakan bentuk tadabbur terhadap...</div>
+                <div class="question-text"><span class="question-number">20</span>Pernyataan yang paling tepat melengkapi kalimat di atas adalah...</div>
+                <div class="options">
+                    <label><input type="radio" name="pg20" value="A"> A. Ayat qauliyah (Al-Qur'an)</label>
+                    <label><input type="radio" name="pg20" value="B"> B. Ayat kauniyah (alam semesta/ciptaan Allah)</label>
+                    <label><input type="radio" name="pg20" value="C"> C. Ayat nafsiah (diri sendiri semata)</label>
+                    <label><input type="radio" name="pg20" value="D"> D. Hadits mutawatir</label>
+                </div>
+            </div>
+        </div>
+
+        <!-- BAGIAN B: PILIHAN GANDA KOMPLEKS -->
+        <div class="form-section">
+            <h2>️ B. Pilihan Ganda Kompleks</h2>
+            <p style="margin-bottom: 20px;">10 soal · skor 2 per soal · Pilih <strong>SEMUA</strong> jawaban yang benar (bisa lebih dari satu)!</p>
+
+            <div class="question-block">
+                <div class="question-text"><span class="question-number">1</span>Manakah pernyataan yang BENAR mengenai sifat-sifat enzim? (Pilih semua yang benar)</div>
+                <div class="options">
+                    <label><input type="checkbox" name="pgk1" value="A"> A. Enzim mempercepat laju reaksi kimia</label>
+                    <label><input type="checkbox" name="pgk1" value="B"> B. Enzim ikut terkonsumsi dan berubah permanen setelah reaksi</label>
+                    <label><input type="checkbox" name="pgk1" value="C"> C. Enzim bekerja secara spesifik pada substrat tertentu</label>
+                    <label><input type="checkbox" name="pgk1" value="D"> D. Enzim menurunkan energi aktivasi reaksi</label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text"><span class="question-number">2</span>Komponen-komponen yang menyusun holoenzim adalah... (Pilih semua yang benar)</div>
+                <div class="options">
+                    <label><input type="checkbox" name="pgk2" value="A"> A. Apoenzim</label>
+                    <label><input type="checkbox" name="pgk2" value="B"> B. Substrat</label>
+                    <label><input type="checkbox" name="pgk2" value="C"> C. Gugus prostetik / Kofaktor</label>
+                    <label><input type="checkbox" name="pgk2" value="D"> D. Produk reaksi</label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text"><span class="question-number">3</span>Faktor-faktor yang memengaruhi kerja enzim meliputi... (Pilih semua yang benar)</div>
+                <div class="options">
+                    <label><input type="checkbox" name="pgk3" value="A"> A. Suhu</label>
+                    <label><input type="checkbox" name="pgk3" value="B"> B. Derajat keasaman (pH)</label>
+                    <label><input type="checkbox" name="pgk3" value="C"> C. Warna larutan</label>
+                    <label><input type="checkbox" name="pgk3" value="D"> D. Konsentrasi substrat dan enzim</label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text"><span class="question-number">4</span>Perbedaan antara koenzim dan kofaktor anorganik adalah... (Pilih semua yang benar)</div>
+                <div class="options">
+                    <label><input type="checkbox" name="pgk4" value="A"> A. Koenzim tersusun dari molekul organik (vitamin)</label>
+                    <label><input type="checkbox" name="pgk4" value="B"> B. Kofaktor anorganik biasanya berupa ion logam (Zn²⁺, Mg²⁺)</label>
+                    <label><input type="checkbox" name="pgk4" value="C"> C. Koenzim terikat permanen, kofaktor tidak</label>
+                    <label><input type="checkbox" name="pgk4" value="D"> D. Keduanya merupakan komponen non-protein penyusun enzim</label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text"><span class="question-number">5</span>Ciri-ciri inhibisi kompetitif adalah... (Pilih semua yang benar)</div>
+                <div class="options">
+                    <label><input type="checkbox" name="pgk5" value="A"> A. Inhibitor memiliki struktur mirip dengan substrat</label>
+                    <label><input type="checkbox" name="pgk5" value="B"> B. Inhibitor berikatan pada sisi aktif enzim</label>
+                    <label><input type="checkbox" name="pgk5" value="C"> C. Dapat diatasi dengan meningkatkan konsentrasi substrat</label>
+                    <label><input type="checkbox" name="pgk5" value="D"> D. Mengubah bentuk sisi aktif enzim secara permanen</label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text"><span class="question-number">6</span>Dalam perspektif Islam, mempelajari enzim memiliki nilai spiritual karena... (Pilih semua yang benar)</div>
+                <div class="options">
+                    <label><input type="checkbox" name="pgk6" value="A"> A. Menunjukkan keagungan dan kesempurnaan (itqan) ciptaan Allah</label>
+                    <label><input type="checkbox" name="pgk6" value="B"> B. Merupakan bentuk tadabbur ayat kauniyah</label>
+                    <label><input type="checkbox" name="pgk6" value="C"> C. Membuktikan bahwa kehidupan terjadi secara kebetulan</label>
+                    <label><input type="checkbox" name="pgk6" value="D"> D. Meningkatkan rasa syukur terhadap nikmat kesehatan</label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text"><span class="question-number">7</span>Dimensi-dimensi enzim meliputi... (Pilih semua yang benar)</div>
+                <div class="options">
+                    <label><input type="checkbox" name="pgk7" value="A"> A. Dimensi Struktural</label>
+                    <label><input type="checkbox" name="pgk7" value="B"> B. Dimensi Kinetik</label>
+                    <label><input type="checkbox" name="pgk7" value="C"> C. Dimensi Regulatoris</label>
+                    <label><input type="checkbox" name="pgk7" value="D"> D. Dimensi Emosional</label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text"><span class="question-number">8</span>Contoh molekul yang termasuk koenzim adalah... (Pilih semua yang benar)</div>
+                <div class="options">
+                    <label><input type="checkbox" name="pgk8" value="A"> A. NAD⁺</label>
+                    <label><input type="checkbox" name="pgk8" value="B"> B. FAD</label>
+                    <label><input type="checkbox" name="pgk8" value="C"> C. Koenzim A</label>
+                    <label><input type="checkbox" name="pgk8" value="D"> D. Ion Besi (Fe²⁺)</label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text"><span class="question-number">9</span>Aplikasi enzim dalam kehidupan sehari-hari dan industri meliputi... (Pilih semua yang benar)</div>
+                <div class="options">
+                    <label><input type="checkbox" name="pgk9" value="A"> A. Pembuatan keju menggunakan renin</label>
+                    <label><input type="checkbox" name="pgk9" value="B"> B. Detergen dengan tambahan protease dan lipase</label>
+                    <label><input type="checkbox" name="pgk9" value="C"> C. Tes diagnostik penyakit (enzim marker)</label>
+                    <label><input type="checkbox" name="pgk9" value="D"> D. Pembuatan plastik sintetis tanpa bantuan biologi</label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text"><span class="question-number">10</span>Pernyataan yang BENAR mengenai teori Induced Fit adalah... (Pilih semua yang benar)</div>
+                <div class="options">
+                    <label><input type="checkbox" name="pgk10" value="A"> A. Dikemukakan oleh Daniel Koshland pada tahun 1958</label>
+                    <label><input type="checkbox" name="pgk10" value="B"> B. Sisi aktif enzim bersifat fleksibel dan dinamis</label>
+                    <label><input type="checkbox" name="pgk10" value="C"> C. Enzim berubah bentuk saat berikatan dengan substrat</label>
+                    <label><input type="checkbox" name="pgk10" value="D"> D. Sisi aktif enzim kaku seperti gembok</label>
+                </div>
+            </div>
+        </div>
+
+        <!-- BAGIAN C: BENAR / SALAH -->
+        <div class="form-section">
+            <h2>✅❌ C. Benar atau Salah</h2>
+            <p style="margin-bottom: 20px;">5 soal · skor 4 per soal · Tentukan apakah pernyataan berikut Benar atau Salah!</p>
+
+            <div class="question-block">
+                <div class="question-text"><span class="question-number">1</span>Enzim akan terkonsumsi dan habis setelah mengkatalisis satu reaksi kimia.</div>
+                <div class="options">
+                    <label><input type="radio" name="bs1" value="Benar"> Benar</label>
+                    <label><input type="radio" name="bs1" value="Salah"> Salah</label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text"><span class="question-number">2</span>Apoenzim merupakan bagian protein dari enzim yang menentukan spesifisitas terhadap substrat.</div>
+                <div class="options">
+                    <label><input type="radio" name="bs2" value="Benar"> Benar</label>
+                    <label><input type="radio" name="bs2" value="Salah"> Salah</label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text"><span class="question-number">3</span>Peningkatan suhu akan selalu meningkatkan aktivitas enzim tanpa batas hingga enzim bekerja maksimal selamanya.</div>
+                <div class="options">
+                    <label><input type="radio" name="bs3" value="Benar"> Benar</label>
+                    <label><input type="radio" name="bs3" value="Salah"> Salah</label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text"><span class="question-number">4</span>Enzim katalase berfungsi menguraikan hidrogen peroksida (H₂O₂) yang beracun menjadi air dan oksigen.</div>
+                <div class="options">
+                    <label><input type="radio" name="bs4" value="Benar"> Benar</label>
+                    <label><input type="radio" name="bs4" value="Salah"> Salah</label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text"><span class="question-number">5</span>Teori Lock and Key menyatakan bahwa sisi aktif enzim bersifat sangat fleksibel dan dapat berubah bentuk menyesuaikan substrat.</div>
+                <div class="options">
+                    <label><input type="radio" name="bs5" value="Benar"> Benar</label>
+                    <label><input type="radio" name="bs5" value="Salah"> Salah</label>
+                </div>
+            </div>
+        </div>
+
+        <!-- BAGIAN D: MENJODOHKAN -->
+        <div class="form-section">
+            <h2>🔗 D. Menjodohkan</h2>
+            <p style="margin-bottom: 20px;">5 soal · skor 4 per soal · Pasangkan pernyataan di kiri dengan jawaban yang tepat di kanan!</p>
+
+            <div class="question-block">
+                <div class="matching-row">
+                    <span><strong>1.</strong> Bagian protein enzim yang menentukan spesifisitas</span>
+                    <select id="match1">
+                        <option value="">-- Pilih Jawaban --</option>
+                        <option value="A">Koenzim</option>
+                        <option value="B">Apoenzim</option>
+                        <option value="C">Substrat</option>
+                        <option value="D">Inhibitor</option>
+                        <option value="E">Produk</option>
+                    </select>
+                </div>
+                <div class="matching-row">
+                    <span><strong>2.</strong> Enzim yang menguraikan H₂O₂ menjadi H₂O dan O₂</span>
+                    <select id="match2">
+                        <option value="">-- Pilih Jawaban --</option>
+                        <option value="A">Amilase</option>
+                        <option value="B">Lipase</option>
+                        <option value="C">Katalase</option>
+                        <option value="D">Protease</option>
+                        <option value="E">Renin</option>
+                    </select>
+                </div>
+                <div class="matching-row">
+                    <span><strong>3.</strong> Teori kerja enzim dengan sisi aktif fleksibel</span>
+                    <select id="match3">
+                        <option value="">-- Pilih Jawaban --</option>
+                        <option value="A">Lock and Key</option>
+                        <option value="B">Fluid Mosaic</option>
+                        <option value="C">Induced Fit</option>
+                        <option value="D">Endosimbiosis</option>
+                        <option value="E">Seluler</option>
+                    </select>
+                </div>
+                <div class="matching-row">
+                    <span><strong>4.</strong> NAD⁺ dan FAD termasuk komponen enzim golongan...</span>
+                    <select id="match4">
+                        <option value="">-- Pilih Jawaban --</option>
+                        <option value="A">Apoenzim</option>
+                        <option value="B">Kofaktor anorganik</option>
+                        <option value="C">Koenzim</option>
+                        <option value="D">Gugus prostetik</option>
+                        <option value="E">Inhibitor</option>
+                    </select>
+                </div>
+                <div class="matching-row">
+                    <span><strong>5.</strong> Penyakit akibat defisiensi enzim fenilalanin hidroksilase</span>
+                    <select id="match5">
+                        <option value="">-- Pilih Jawaban --</option>
+                        <option value="A">Diabetes</option>
+                        <option value="B">Fenilketonuria (PKU)</option>
+                        <option value="C">Intoleransi laktosa</option>
+                        <option value="D">Hemofilia</option>
+                        <option value="E">Anemia</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div class="btn-group">
+            <button type="button" class="btn btn-primary" onclick="submitAnswers()">✉️ KIRIM JAWABAN & LIHAT HASIL</button>
+            <button type="button" class="btn btn-secondary" onclick="resetTest()">🔄 MULAI ULANG</button>
+        </div>
+
+        <div id="resultsSection" class="results-section">
+            <h2>🏆 Hasil Ujian Tengah Semester</h2>
+            <div class="score-display">
+                <div class="score-card"><h3 id="finalScore">0</h3><p>Total Skor (/100)</p></div>
+                <div class="score-card"><h3 id="resultName">—</h3><p>👤 Nama</p></div>
+                <div class="score-card"><h3 id="resultNIS">—</h3><p>🆔 NIS</p></div>
+            </div>
+            <div id="answerReview"></div>
+            <div class="btn-group" style="margin-top: 20px;">
+                <a href="1.html" class="btn btn-secondary">📘 Kembali ke Bab 1</a>
+                <a href="3.html" class="btn btn-primary">Lanjut ke Bab 3 →</a>
+            </div>
+        </div>
+
+        <footer>
+            <p><strong>Nilma Yanti, S.Pd.</strong></p>
+            <p>Jurusan IPA · MAS TI Candung</p>
+            <p>© 2026 · Enzim, Metabolisme, dan Pola Hereditas · Hak Cipta Dilindungi Undang-Undang</p>
+            <p>Email: <a href="mailto:nilmayanti020581@gmail.com" class="email">nilmayanti020581@gmail.com</a></p>
+        </footer>
+    </div>
+
+    <script>
+        document.getElementById('tanggal').valueAsDate = new Date();
+
+        // Kunci Jawaban
+        const pgKey = { pg1:'B', pg2:'B', pg3:'B', pg4:'B', pg5:'A', pg6:'A', pg7:'C', pg8:'B', pg9:'A', pg10:'B', pg11:'C', pg12:'B', pg13:'B', pg14:'A', pg15:'B', pg16:'B', pg17:'B', pg18:'C', pg19:'B', pg20:'B' };
+        
+        const pgkKey = {
+            pgk1: ['A','C','D'], pgk2: ['A','C'], pgk3: ['A','B','D'], pgk4: ['A','B','D'], pgk5: ['A','B','C'],
+            pgk6: ['A','B','D'], pgk7: ['A','B','C'], pgk8: ['A','B','C'], pgk9: ['A','B','C'], pgk10: ['A','B','C']
+        };
+
+        const bsKey = { bs1:'Salah', bs2:'Benar', bs3:'Salah', bs4:'Benar', bs5:'Salah' };
+        const matchKey = { match1:'B', match2:'C', match3:'C', match4:'C', match5:'B' };
+
+        function submitAnswers() {
+            const nama = document.getElementById('nama').value.trim();
+            const nis = document.getElementById('nis').value.trim();
+            if (!nama || !nis) { alert('⚠️ Harap isi Nama Lengkap dan NIS terlebih dahulu!'); return; }
+
+            let pgScore = 0, pgkScore = 0, bsScore = 0, matchScore = 0;
+            let review = '<h3>📋 Review Jawaban</h3>';
+
+            // PG HOTS
+            review += '<h4>Bagian A: Pilihan Ganda HOTS</h4>';
+            for (let i = 1; i <= 20; i++) {
+                const sel = document.querySelector(`input[name="pg${i}"]:checked`);
+                const user = sel ? sel.value : '-';
+                const correct = pgKey[`pg${i}`];
+                const isCorrect = user === correct;
+                if (isCorrect) pgScore += 2;
+                review += `<div class="answer-review"><strong>Soal ${i}:</strong> ${isCorrect ? '<span class="correct">✓ Benar</span>' : '<span class="incorrect">✗ Salah</span>'} (Jawaban Anda: ${user} | Benar: ${correct})</div>`;
+            }
+
+            // PG Kompleks
+            review += '<h4 style="margin-top:20px;">Bagian B: Pilihan Ganda Kompleks</h4>';
+            for (let i = 1; i <= 10; i++) {
+                const checks = document.querySelectorAll(`input[name="pgk${i}"]:checked`);
+                const user = Array.from(checks).map(c => c.value).sort();
+                const correct = pgkKey[`pgk${i}`].sort();
+                const isCorrect = JSON.stringify(user) === JSON.stringify(correct);
+                if (isCorrect) pgkScore += 2;
+                review += `<div class="answer-review"><strong>Soal ${i}:</strong> ${isCorrect ? '<span class="correct">✓ Benar</span>' : '<span class="incorrect">✗ Salah</span>'} (Anda: [${user.join(',')}] | Benar: [${correct.join(',')}])</div>`;
+            }
+
+            // Benar/Salah
+            review += '<h4 style="margin-top:20px;">Bagian C: Benar/Salah</h4>';
+            for (let i = 1; i <= 5; i++) {
+                const sel = document.querySelector(`input[name="bs${i}"]:checked`);
+                const user = sel ? sel.value : '-';
+                const correct = bsKey[`bs${i}`];
+                const isCorrect = user === correct;
+                if (isCorrect) bsScore += 4;
+                review += `<div class="answer-review"><strong>Soal ${i}:</strong> ${isCorrect ? '<span class="correct">✓ Benar</span>' : '<span class="incorrect">✗ Salah</span>'} (Anda: ${user} | Benar: ${correct})</div>`;
+            }
+
+            // Menjodohkan
+            review += '<h4 style="margin-top:20px;">Bagian D: Menjodohkan</h4>';
+            for (let i = 1; i <= 5; i++) {
+                const user = document.getElementById(`match${i}`).value;
+                const correct = matchKey[`match${i}`];
+                const isCorrect = user === correct;
+                if (isCorrect) matchScore += 4;
+                review += `<div class="answer-review"><strong>Pasangan ${i}:</strong> ${isCorrect ? '<span class="correct">✓ Benar</span>' : '<span class="incorrect">✗ Salah</span>'} (Anda: ${user} | Benar: ${correct})</div>`;
+            }
+
+            const total = pgScore + pgkScore + bsScore + matchScore;
+            
+            document.getElementById('pgScore').textContent = `${pgScore}/40`;
+            document.getElementById('pgkScore').textContent = `${pgkScore}/20`;
+            document.getElementById('bsScore').textContent = `${bsScore}/20`;
+            document.getElementById('matchScore').textContent = `${matchScore}/20`;
+            document.getElementById('totalScore').textContent = total;
+            document.getElementById('finalScore').textContent = total;
+            document.getElementById('resultName').textContent = nama;
+            document.getElementById('resultNIS').textContent = nis;
+            document.getElementById('answerReview').innerHTML = review;
+            document.getElementById('resultsSection').classList.add('show');
+            document.getElementById('resultsSection').scrollIntoView({ behavior: 'smooth' });
+
+            alert(`✅ UTS Selesai!\n\nPG HOTS: ${pgScore}/40\nPG Kompleks: ${pgkScore}/20\nBenar/Salah: ${bsScore}/20\nMenjodohkan: ${matchScore}/20\n\nTotal Skor: ${total}/100`);
+        }
+
+        function resetTest() {
+            if (confirm('🔄 Yakin ingin memulai ulang? Semua jawaban akan dihapus.')) {
+                document.querySelectorAll('input[type="radio"], input[type="checkbox"]').forEach(el => el.checked = false);
+                document.querySelectorAll('select').forEach(el => el.value = '');
+                document.getElementById('resultsSection').classList.remove('show');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+    </script>
+</body>
+</html>

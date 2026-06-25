@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bab 1: Berpikir Komputasional | Informatika Kelas IX</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.8;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .back-link {
+            display: inline-block;
+            color: white;
+            text-decoration: none;
+            margin-bottom: 20px;
+            padding: 10px 20px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+        
+        .back-link:hover {
+            background: rgba(255,255,255,0.3);
+        }
+        
+        .chapter-header {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .chapter-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            margin-bottom: 15px;
+        }
+        
+        h1 {
+            color: #667eea;
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+        
+        .chapter-subtitle {
+            color: #666;
+            font-size: 1.1em;
+            margin-bottom: 20px;
+        }
+        
+        .author-info {
+            color: #888;
+            font-size: 0.95em;
+        }
+        
+        .section {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        
+        h2 {
+            color: #667eea;
+            font-size: 1.5em;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+        }
+        
+        h3 {
+            color: #764ba2;
+            font-size: 1.2em;
+            margin: 25px 0 15px 0;
+        }
+        
+        p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+        
+        .definition-box {
+            background: #f8f9fa;
+            border-left: 5px solid #667eea;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        
+        .definition-box h4 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+        
+        .definition-box p {
+            margin: 0;
+        }
+        
+        .perspective-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .perspective-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            border-top: 4px solid #667eea;
+        }
+        
+        .perspective-card.islamic {
+            border-top-color: #764ba2;
+        }
+        
+        .perspective-card h4 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+        
+        .perspective-card.islamic h4 {
+            color: #764ba2;
+        }
+        
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 25px 0;
+        }
+        
+        .feature-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .feature-card .icon {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+        }
+        
+        .feature-card h4 {
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+        
+        .feature-card p {
+            text-align: center;
+            margin: 0;
+            font-size: 0.95em;
+        }
+        
+        .quran-verse {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 25px;
+            border-radius: 10px;
+            margin: 25px 0;
+            text-align: center;
+            border: 2px solid #667eea;
+        }
+        
+        .quran-verse .arabic {
+            font-size: 1.8em;
+            color: #667eea;
+            margin-bottom: 15px;
+            font-family: 'Traditional Arabic', 'Arial', serif;
+            direction: rtl;
+        }
+        
+        .quran-verse .translation {
+            color: #555;
+            font-style: italic;
+            margin-bottom: 10px;
+        }
+        
+        .quran-verse .reference {
+            color: #764ba2;
+            font-weight: 600;
+        }
+        
+        .video-placeholder {
+            background: #2c3e50;
+            color: white;
+            padding: 40px;
+            text-align: center;
+            border-radius: 10px;
+            margin: 25px 0;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .video-placeholder:hover {
+            background: #34495e;
+        }
+        
+        .video-placeholder .play-icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border: 1px solid #ddd;
+        }
+        
+        th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            font-weight: 600;
+        }
+        
+        tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+        
+        tr:hover {
+            background: #e9ecef;
+        }
+        
+        .keywords {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 30px 0;
+        }
+        
+        .keywords h3 {
+            color: white;
+            margin-bottom: 15px;
+        }
+        
+        .keyword-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .keyword-tag {
+            background: rgba(255,255,255,0.2);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+        }
+        
+        .test-link {
+            display: inline-block;
+            background: linear-gradient(135deg, #f39c12 0%, #e74c3c 100%);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            margin: 20px 0;
+            transition: all 0.3s;
+        }
+        
+        .test-link:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+        
+        .navigation-footer {
+            display: flex;
+            justify-content: space-between;
+            margin: 30px 0;
+            gap: 20px;
+        }
+        
+        .nav-button {
+            display: inline-block;
+            padding: 12px 25px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .nav-button.prev {
+            background: #95a5a6;
+            color: white;
+        }
+        
+        .nav-button.next {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .nav-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        footer {
+            background: white;
+            padding: 25px;
+            text-align: center;
+            border-radius: 10px;
+            margin-top: 30px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        
+        footer p {
+            text-align: center;
+            margin: 5px 0;
+            color: #666;
+        }
+        
+        footer .email {
+            color: #667eea;
+            text-decoration: none;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+        }
+        
+        .modal-content {
+            background: white;
+            margin: 5% auto;
+            padding: 30px;
+            border-radius: 10px;
+            max-width: 600px;
+            position: relative;
+        }
+        
+        .close-modal {
+            position: absolute;
+            right: 20px;
+            top: 15px;
+            font-size: 2em;
+            cursor: pointer;
+            color: #999;
+        }
+        
+        .close-modal:hover {
+            color: #333;
+        }
+        
+        @media (max-width: 768px) {
+            .perspective-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .navigation-footer {
+                flex-direction: column;
+            }
+            
+            h1 {
+                font-size: 1.5em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="index.html" class="back-link">← Daftar Isi</a>
+        
+        <div class="chapter-header">
+            <span class="chapter-badge">BAB 1 dari 4</span>
+            <h1>Berpikir Komputasional</h1>
+            <p class="chapter-subtitle">Fundamental Problem Solving di Era Digital</p>
+            <p class="author-info">
+                <strong>Neni Novia, S.Pd</strong> · Jurusan Informatika · MTsN 6 AGAM
+            </p>
+        </div>
+        
+        <section class="section">
+            <h2>A. Pengertian Berpikir Komputasional dan Representasi Data</h2>
+            <p>
+                Berpikir komputasional (Computational Thinking) dan representasi data merupakan dua konsep fundamental 
+                yang saling melengkapi dalam memahami cara menyelesaikan masalah di era digital. Tanpa kemampuan 
+                berpikir komputasional, kita akan kesulitan memecahkan masalah kompleks menjadi solusi yang sistematis 
+                dan efisien.
+            </p>
+            <p>
+                Dalam perspektif sains modern, berpikir komputasional dipandang sebagai keterampilan kognitif yang 
+                memungkinkan seseorang untuk menganalisis masalah, mengidentifikasi pola, dan merancang solusi 
+                algoritmik. Setiap aspek kehidupan modern memerlukan pendekatan komputasional — dari mengatur jadwal 
+                harian hingga mengembangkan aplikasi canggih.
+            </p>
+            <p>
+                Dalam pandangan Islam, kemampuan berpikir dan memecahkan masalah adalah anugerah Allah SWT yang 
+                membedakan manusia dari makhluk lainnya. Allah SWT berfirman yang artinya: "Dan Dia mengajarkan 
+                kepada Adam nama-nama (benda-benda) seluruhnya" (QS. Al-Baqarah: 31). Kemampuan representasi dan 
+                pemrosesan informasi adalah cerminan dari keistimewaan yang Allah berikan kepada manusia.
+            </p>
+            
+            <div class="definition-box">
+                <h4>📌 Berpikir Komputasional</h4>
+                <p>
+                    Berpikir komputasional adalah proses berpikir yang melibatkan formulasi masalah dan 
+                    penyelesaiannya sedemikian rupa sehingga solusi tersebut dapat direpresentasikan dalam 
+                    bentuk yang dapat dieksekusi secara efektif oleh agen pemroses informasi (komputer atau manusia).
+                </p>
+            </div>
+            
+            <div class="definition-box">
+                <h4>📌 Representasi Data</h4>
+                <p>
+                    Representasi data adalah cara menyajikan, mengorganisasi, dan menyimpan informasi dalam 
+                    format yang dapat diproses oleh komputer. Ini mencakup struktur data, tipe data, dan 
+                    metode pengkodean informasi.
+                </p>
+            </div>
+            
+            <div class="perspective-grid">
+                <div class="perspective-card">
+                    <h4>1. Perspektif Umum</h4>
+                    <p>
+                        <strong>Berpikir Komputasional dalam Kacamata Sains</strong><br>
+                        Sains modern memandang berpikir komputasional sebagai keterampilan abad 21 yang 
+                        esensial. Konsep dekomposisi, pengenalan pola, abstraksi, dan algoritma menjadi 
+                        pilar utama dalam pendekatan ini.
+                    </p>
+                </div>
+                <div class="perspective-card islamic">
+                    <h4>2. Perspektif Islam</h4>
+                    <p>
+                        <strong>Berpikir Komputasional sebagai Tafakkur</strong><br>
+                        Islam memandang berpikir komputasional sebagai bentuk tafakkur dan tadabbur — 
+                        proses merenungkan dan menganalisis ciptaan Allah secara sistematis untuk 
+                        mengambil manfaat dan kemaslahatan.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="video-placeholder" onclick="showVideoModal('pengantar')">
+                <div class="play-icon">▶ 🎬</div>
+                <div>Tampilkan Video: Pengantar Berpikir Komputasional</div>
+            </div>
+        </section>
+        
+        <section class="section">
+            <h2>B. Hakikat Berpikir Komputasional sebagai Problem Solving</h2>
+            <p>
+                Memahami hakikat berpikir komputasional berarti menyelami esensi mendalam bagaimana manusia 
+                dapat menyelesaikan masalah kompleks dengan pendekatan yang sistematis dan terstruktur. 
+                Berpikir komputasional bukan sekadar "cara berpikir seperti komputer", melainkan cara 
+                berpikir yang efektif dan efisien dalam menghadapi tantangan.
+            </p>
+            <p>
+                Dalam konteks pendidikan informatika, berpikir komputasional adalah fondasi yang memungkinkan 
+                siswa untuk tidak hanya menjadi pengguna teknologi, tetapi juga pencipta solusi teknologi. 
+                Kemampuan ini memastikan bahwa proses pemecahan masalah dapat dilakukan secara logis, 
+                kreatif, dan inovatif.
+            </p>
+            
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <div class="icon">🧩</div>
+                    <h4>Dekomposisi</h4>
+                    <p>Memecah masalah kompleks menjadi bagian-bagian kecil yang lebih mudah dikelola dan diselesaikan.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">🔍</div>
+                    <h4>Pengenalan Pola</h4>
+                    <p>Mengidentifikasi kesamaan dan pola dalam masalah untuk menemukan solusi yang efisien.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">🎯</div>
+                    <h4>Abstraksi</h4>
+                    <p>Fokus pada informasi penting dan mengabaikan detail yang tidak relevan.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">📋</div>
+                    <h4>Algoritma</h4>
+                    <p>Mengembangkan langkah-langkah sistematis untuk menyelesaikan masalah.</p>
+                </div>
+            </div>
+            
+            <div class="quran-verse">
+                <div class="arabic">فَاعْتَبِرُوا يَا أُولِي الْأَبْصَارِ</div>
+                <div class="translation">"Maka ambillah pelajaran (dengan berpikir), wahai orang-orang yang mempunyai penglihatan."</div>
+                <div class="reference">— QS. Al-Hasyr [59]: 2</div>
+            </div>
+            
+            <div class="video-placeholder" onclick="showVideoModal('hakikat')">
+                <div class="play-icon">▶ 🎬</div>
+                <div>Tampilkan Video: Hakikat Berpikir Komputasional</div>
+            </div>
+        </section>
+        
+        <section class="section">
+            <h2>C. Dimensi-Dimensi Berpikir Komputasional</h2>
+            <p>
+                Berpikir komputasional memiliki multidimensi yang saling berkaitan. Pemahaman terhadap 
+                dimensi-dimensi ini penting untuk mengaplikasikan pendekatan komputasional dalam berbagai 
+                konteks permasalahan.
+            </p>
+            
+            <h3>🧠 Dimensi Kognitif</h3>
+            <p>
+                Berpikir komputasional melibatkan proses mental tingkat tinggi seperti analisis, sintesis, 
+                dan evaluasi. Dimensi ini mengembangkan kemampuan berpikir kritis dan kreatif dalam 
+                memecahkan masalah.
+            </p>
+            
+            <h3>⚙️ Dimensi Teknis</h3>
+            <p>
+                Dimensi teknis mencakup pemahaman tentang konsep-konsep informatika seperti algoritma, 
+                struktur data, pemrograman, dan sistem komputer. Ini adalah aspek praktis dari berpikir komputasional.
+            </p>
+            
+            <h3> Dimensi Analitis</h3>
+            <p>
+                Kemampuan untuk menganalisis data, mengidentifikasi pola, dan menarik kesimpulan yang 
+                valid berdasarkan informasi yang tersedia. Dimensi ini sangat penting dalam era big data.
+            </p>
+            
+            <h3>🎨 Dimensi Kreatif</h3>
+            <p>
+                Berpikir komputasional bukan hanya tentang logika, tetapi juga kreativitas dalam 
+                merancang solusi inovatif. Dimensi ini mendorong pemikiran out-of-the-box dalam 
+                pendekatan pemecahan masalah.
+            </p>
+            
+            <h3>🤝 Dimensi Kolaboratif</h3>
+            <p>
+                Dalam praktik nyata, berpikir komputasional sering melibatkan kerja sama tim. 
+                Dimensi kolaboratif mengajarkan cara berkomunikasi efektif dan bekerja sama dalam 
+                mengembangkan solusi.
+            </p>
+            
+            <div class="video-placeholder" onclick="showVideoModal('dimensi')">
+                <div class="play-icon">▶ 🎬</div>
+                <div>Tampilkan Video: Dimensi-Dimensi Berpikir Komputasional</div>
+            </div>
+        </section>
+        
+        <section class="section">
+            <h2>D. Komponen-Komponen Utama Berpikir Komputasional</h2>
+            <p>
+                Berpikir komputasional yang efektif terdiri dari beberapa komponen yang saling melengkapi. 
+                Keberhasilan dalam menerapkan berpikir komputasional sangat ditentukan oleh penguasaan 
+                komponen-komponen ini.
+            </p>
+            
+            <div class="definition-box">
+                <h4>🧩 1. Dekomposisi (Decomposition)</h4>
+                <p>
+                    Kemampuan memecah masalah kompleks menjadi sub-masalah yang lebih kecil dan lebih 
+                    mudah dikelola. Contoh: Membuat program aplikasi dipecah menjadi modul-modul fungsional.
+                </p>
+            </div>
+            
+            <div class="definition-box">
+                <h4>🔍 2. Pengenalan Pola (Pattern Recognition)</h4>
+                <p>
+                    Kemampuan mengidentifikasi kesamaan atau pola dalam masalah yang berbeda. Ini 
+                    memungkinkan penggunaan solusi yang sama untuk masalah serupa, meningkatkan efisiensi.
+                </p>
+            </div>
+            
+            <div class="definition-box">
+                <h4>🎯 3. Abstraksi (Abstraction)</h4>
+                <p>
+                    Fokus pada informasi penting dan mengabaikan detail yang tidak relevan. Abstraksi 
+                    membantu menyederhanakan masalah tanpa kehilangan esensi utamanya.
+                </p>
+            </div>
+            
+            <div class="definition-box">
+                <h4>📋 4. Algoritma (Algorithm Design)</h4>
+                <p>
+                    Mengembangkan langkah-langkah sistematis dan terurut untuk menyelesaikan masalah. 
+                    Algoritma harus jelas, tidak ambigu, dan dapat dieksekusi.
+                </p>
+            </div>
+            
+            <div class="definition-box">
+                <h4>💾 5. Representasi Data (Data Representation)</h4>
+                <p>
+                    Memilih cara yang tepat untuk merepresentasikan dan mengorganisasi data agar 
+                    efisien dalam penyimpanan dan pemrosesan.
+                </p>
+            </div>
+            
+            <div class="quran-verse">
+                <div class="arabic">إِنَّا كُلَّ شَيْءٍ خَلَقْنَاهُ بِقَدَرٍ</div>
+                <div class="translation">"Sesungguhnya Kami menciptakan segala sesuatu menurut ukuran (yang teratur)."</div>
+                <div class="reference">— QS. Al-Qamar [54]: 49</div>
+            </div>
+            
+            <div class="video-placeholder" onclick="showVideoModal('komponen')">
+                <div class="play-icon">▶ 🎬</div>
+                <div>Tampilkan Video: Komponen Berpikir Komputasional</div>
+            </div>
+        </section>
+        
+        <section class="section">
+            <h2>E. Ruang Lingkup Pembahasan Berpikir Komputasional</h2>
+            <p>
+                Ruang lingkup pembahasan berpikir komputasional dalam informatika mencakup berbagai aspek 
+                yang saling berkaitan. Pemahaman komprehensif terhadap ruang lingkup ini penting untuk 
+                menguasai kompetensi informatika secara utuh.
+            </p>
+            
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <div class="icon">🔬</div>
+                    <h4>Struktur Data</h4>
+                    <p>Array, linked list, stack, queue, tree, graph, dan struktur data lainnya.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">🔑</div>
+                    <h4>Algoritma Dasar</h4>
+                    <p>Sorting, searching, recursive, dan algoritma fundamental lainnya.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">💻</div>
+                    <h4>Pemrograman</h4>
+                    <p>Implementasi algoritma dalam bahasa pemrograman seperti Python, Java, atau C++.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">📊</div>
+                    <h4>Analisis Kompleksitas</h4>
+                    <p>Big O notation dan analisis efisiensi algoritma.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">🔄</div>
+                    <h4>Problem Solving</h4>
+                    <p>Aplikasi berpikir komputasional dalam menyelesaikan masalah nyata.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">🌐</div>
+                    <h4>Aplikasi Interdisipliner</h4>
+                    <p>Penerapan di bidang sains, bisnis, seni, dan sosial.</p>
+                </div>
+            </div>
+            
+            <div class="video-placeholder" onclick="showVideoModal('ruanglingkup')">
+                <div class="play-icon">▶ 🎬</div>
+                <div>Tampilkan Video: Ruang Lingkup Berpikir Komputasional</div>
+            </div>
+        </section>
+        
+        <section class="section">
+            <h2>F. Fungsi dan Peran Berpikir Komputasional dalam Kehidupan</h2>
+            <p>
+                Berpikir komputasional memiliki berbagai fungsi dan peran strategis dalam menghadapi 
+                tantangan di era digital. Pemahaman terhadap fungsi ini penting untuk mengapresiasi 
+                relevansi berpikir komputasional dalam berbagai aspek kehidupan.
+            </p>
+            
+            <h3>⚡ Fungsi Problem Solving</h3>
+            <p>
+                Menyediakan kerangka kerja sistematis untuk menyelesaikan masalah kompleks di berbagai 
+                bidang — dari matematika, sains, hingga masalah sosial dan bisnis.
+            </p>
+            
+            <h3>🎚️ Fungsi Pengambilan Keputusan</h3>
+            <p>
+                Membantu dalam menganalisis data dan informasi untuk mengambil keputusan yang berbasis 
+                data (data-driven decision making) secara rasional dan objektif.
+            </p>
+            
+            <h3>🎯 Fungsi Efisiensi</h3>
+            <p>
+                Meningkatkan efisiensi dalam menyelesaikan tugas dan masalah melalui penggunaan 
+                algoritma dan strategi yang optimal.
+            </p>
+            
+            <h3>🛡️ Fungsi Adaptasi Teknologi</h3>
+            <p>
+                Memudahkan adaptasi terhadap perkembangan teknologi baru dengan memahami prinsip-prinsip 
+                dasar komputasi yang universal.
+            </p>
+            
+            <h3>🔄 Fungsi Inovasi</h3>
+            <p>
+                Mendorong kreativitas dan inovasi dalam menciptakan solusi-solusi baru yang belum pernah 
+                ada sebelumnya.
+            </p>
+            
+            <h3>📚 Fungsi Pembelajaran Sepanjang Hayat</h3>
+            <p>
+                Membekali individu dengan keterampilan yang dapat diterapkan dalam berbagai konteks 
+                pembelajaran dan pengembangan diri.
+            </p>
+            
+            <div class="quran-verse">
+                <div class="arabic">قُلْ هَلْ يَسْتَوِي الَّذِينَ يَعْلَمُونَ وَالَّذِينَ لَا يَعْلَمُونَ</div>
+                <div class="translation">"Katakanlah: Apakah sama orang-orang yang mengetahui dengan orang-orang yang tidak mengetahui?"</div>
+                <div class="reference">— QS. Az-Zumar [39]: 9</div>
+            </div>
+            
+            <div class="video-placeholder" onclick="showVideoModal('fungsi')">
+                <div class="play-icon">▶ 🎬</div>
+                <div>Tampilkan Video: Fungsi dan Peran Berpikir Komputasional</div>
+            </div>
+        </section>
+        
+        <section class="section">
+            <h2>G. Perbandingan Perspektif Umum dan Islam</h2>
+            <p>
+                Berikut adalah perbandingan mendasar antara perspektif umum (sains modern) dan perspektif 
+                Islam dalam memandang berpikir komputasional sebagai keterampilan problem solving.
+            </p>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Aspek</th>
+                        <th>Perspektif Umum (Sains)</th>
+                        <th>Perspektif Islam</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Sumber Pengetahuan</strong></td>
+                        <td>Rasio, empiris, dan eksperimen ilmiah</td>
+                        <td>Wahyu (Al-Qur'an & Hadits) + Akal + Empiris</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Tujuan</strong></td>
+                        <td>Menyelesaikan masalah dan meningkatkan efisiensi</td>
+                        <td>Menyelesaikan masalah + Ibadah & Khalifah di bumi</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Dasar Kajian</strong></td>
+                        <td>Logika, matematika, dan ilmu komputer</td>
+                        <td>Logika + Tadabbur ayat kauniyah & qauliyah</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Ethics</strong></td>
+                        <td>Etika profesional dan tanggung jawab sosial</td>
+                        <td>Etika Islam (akhlak) + Maslahat & Mafsadat</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Pendekatan</strong></td>
+                        <td>Sekuler, terpisah dari nilai agama</td>
+                        <td>Terintegrasi dengan nilai tauhid dan syariat</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Tujuan Akhir</strong></td>
+                        <td>Kemajuan teknologi dan kesejahteraan duniawi</td>
+                        <td>Kesejahteraan dunia-akhirat + Ridha Allah</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div class="video-placeholder" onclick="showVideoModal('perspektif')">
+                <div class="play-icon">▶ 🎬</div>
+                <div>Tampilkan Video: Perbandingan Perspektif</div>
+            </div>
+        </section>
+        
+        <section class="section">
+            <h2>H. Urgensi Mempelajari Berpikir Komputasional</h2>
+            <p>
+                Di era revolusi industri 4.0 dan society 5.0, pemahaman tentang berpikir komputasional 
+                menjadi sangat penting karena beberapa alasan strategis berikut:
+            </p>
+            
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <div class="icon">💼</div>
+                    <h4>Karir & Profesi</h4>
+                    <p>Hampir semua profesi modern memerlukan keterampilan berpikir komputasional — dari programmer hingga dokter, dari guru hingga entrepreneur.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">🎓</div>
+                    <h4>Pendidikan</h4>
+                    <p>Berpikir komputasional adalah fondasi untuk mempelajari informatika, AI, data science, dan bidang teknologi lainnya.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">🌍</div>
+                    <h4>Kehidupan Sehari-hari</h4>
+                    <p>Membantu menyelesaikan masalah praktis seperti mengatur keuangan, merencanakan kegiatan, dan mengambil keputusan.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">🚀</div>
+                    <h4>Inovasi & Kreativitas</h4>
+                    <p>Memberikan kerangka kerja untuk menciptakan solusi inovatif dalam berbagai bidang.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">🕌</div>
+                    <h4>Penguatan Iman</h4>
+                    <p>Mempelajari keteraturan dan sistem dalam ciptaan Allah meningkatkan keimanan dan ketakwaan.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">🏆</div>
+                    <h4>Kompetisi Global</h4>
+                    <p>Berpikir komputasional adalah kompetensi kunci untuk bersaing di era global dan digital.</p>
+                </div>
+            </div>
+            
+            <div class="video-placeholder" onclick="showVideoModal('urgensi')">
+                <div class="play-icon">▶ 🎬</div>
+                <div>Tampilkan Video: Urgensi Berpikir Komputasional</div>
+            </div>
+        </section>
+        
+        <div class="keywords">
+            <h3>◆ Kata Kunci Bab Ini</h3>
+            <div class="keyword-tags">
+                <span class="keyword-tag">Berpikir Komputasional</span>
+                <span class="keyword-tag">Dekomposisi</span>
+                <span class="keyword-tag">Pengenalan Pola</span>
+                <span class="keyword-tag">Abstraksi</span>
+                <span class="keyword-tag">Algoritma</span>
+                <span class="keyword-tag">Representasi Data</span>
+                <span class="keyword-tag">Problem Solving</span>
+                <span class="keyword-tag">Struktur Data</span>
+                <span class="keyword-tag">Tree</span>
+                <span class="keyword-tag">Fungsi</span>
+                <span class="keyword-tag">Ayat Kauniyah</span>
+            </div>
+        </div>
+        
+        <div class="quran-verse">
+            <div class="arabic">شَغَّلْهُ بِالْحِكْمَةِ وَمَا أُنزِلَ إِلَيْهِ</div>
+            <div class="translation">"Allah menganugerahkan hikmah (ilmu pengetahuan yang mendalam) kepada siapa yang Dia kehendaki."</div>
+            <div class="reference">— QS. Al-Baqarah [2]: 269</div>
+        </div>
+        
+        <div style="text-align: center; margin: 30px 0;">
+            <h3 style="margin-bottom: 20px;">📝 Uji Pemahaman Anda</h3>
+            <p style="margin-bottom: 20px;">
+                Setelah mempelajari Bab 1, ukur pemahaman Anda melalui uji formatif yang telah disiapkan. 
+                Jawab 10 pertanyaan pilihan ganda dan esai singkat.
+            </p>
+            <a href="uji-formatif-1.html" class="test-link">📝 Ikuti Uji Formatif Bab 1 →</a>
+        </div>
+        
+        <div class="navigation-footer">
+            <a href="index.html" class="nav-button prev">← Kembali ke Daftar Isi</a>
+            <a href="2.html" class="nav-button next">Selanjutnya → Bab 2: UTS</a>
+        </div>
+        
+        <footer>
+            <p><strong>© 2026 · Neni Novia, S.Pd</strong></p>
+            <p>Jurusan Informatika · MTsN 6 AGAM · Hak Cipta Dilindungi Undang-Undang</p>
+            <p><a href="mailto:neninov1418@gmail.com" class="email">neninov1418@gmail.com</a></p>
+        </footer>
+    </div>
+    
+    <!-- Video Modal -->
+    <div id="videoModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeVideoModal()">&times;</span>
+            <h2 id="modalTitle">Video Pembelajaran</h2>
+            <div style="margin-top: 20px; padding: 40px; background: #f8f9fa; border-radius: 10px; text-align: center;">
+                <p>🎥 Video pembelajaran akan segera tersedia.</p>
+                <p style="margin-top: 15px; color: #666;">Hubungi penulis untuk akses konten video lengkap.</p>
+                <button onclick="closeVideoModal()" style="margin-top: 20px; padding: 10px 25px; background: #667eea; color: white; border: none; border-radius: 5px; cursor: pointer;">Tutup</button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        function showVideoModal(type) {
+            const modal = document.getElementById('videoModal');
+            const modalTitle = document.getElementById('modalTitle');
+            
+            const titles = {
+                'pengantar': 'Video: Pengantar Berpikir Komputasional',
+                'hakikat': 'Video: Hakikat Berpikir Komputasional',
+                'dimensi': 'Video: Dimensi-Dimensi Berpikir Komputasional',
+                'komponen': 'Video: Komponen Berpikir Komputasional',
+                'ruanglingkup': 'Video: Ruang Lingkup Berpikir Komputasional',
+                'fungsi': 'Video: Fungsi dan Peran Berpikir Komputasional',
+                'perspektif': 'Video: Perbandingan Perspektif',
+                'urgensi': 'Video: Urgensi Mempelajari Berpikir Komputasional'
+            };
+            
+            modalTitle.textContent = titles[type] || 'Video Pembelajaran';
+            modal.style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+        
+        function closeVideoModal() {
+            const modal = document.getElementById('videoModal');
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+        
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('videoModal');
+            if (event.target == modal) {
+                closeVideoModal();
+            }
+        }
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
